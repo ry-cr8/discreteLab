@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="DiscreteLab: an offline, interactive workspace for learning discrete mathematics."
+    >
+    <meta name="theme-color" content="#0f1726">
+    <title>DiscreteLab | Interactive Discrete Mathematics</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4bd8'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E%E2%88%91%3C/text%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <aside aria-label="Main navigation" class="sidebar">
+        <div class="brand">
+          <span aria-hidden="true" class="logo">∑</span
+          ><span class="brand-words"
+            ><strong>DiscreteLab</strong
+            ><small>Interactive learning</small></span
+          >
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Workspace</div>
+          <button class="nav-btn active" data-view="home" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <rect height="7" rx="1" width="7" x="3" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="3" y="14"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="14"></rect></svg
+            ><span>Overview</span>
+          </button>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Learning modules <span>04</span></div>
+          <button class="nav-btn" data-view="sets" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="8" cy="12" r="5.5"></circle>
+              <circle cx="16" cy="12" r="5.5"></circle></svg
+            ><span>Set Operations</span
+            ><small class="nav-index">01</small></button
+          ><button class="nav-btn" data-view="math" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 7h8m-4-4v8M14 6h7M14 17h7M4 17h8"></path></svg
+            ><span>Math Algorithms</span
+            ><small class="nav-index">02</small></button
+          ><button class="nav-btn" data-view="logic" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="5" cy="6" r="2"></circle>
+              <circle cx="5" cy="18" r="2"></circle>
+              <circle cx="19" cy="12" r="2"></circle>
+              <path d="M7 6h4c5 0 5 6 6 6M7 18h4c5 0 5-6 6-6"></path></svg
+            ><span>Logic &amp; Boolean</span
+            ><small class="nav-index">03</small></button
+          ><button class="nav-btn" data-view="sorting" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 18V9m5 9V5m5 13v-7m5 7V3"></path>
+              <path d="M2 21h20"></path></svg
+            ><span>Sort &amp; Search</span
+            ><small class="nav-index">04</small></button
+          >
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-label">Resources</div>
+          <button class="nav-btn" data-view="guide" type="button">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+              <path d="M14 3v6h5M9 13h6M9 17h6"></path></svg
+            ><span>Documentation</span>
+          </button>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-bottom-icon">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="m2 10 10-5 10 5-10 5-10-5ZM6 13v5c4 3 8 3 12 0v-5M22 10v6"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <strong>Built for learning</strong>
+            <p>
+              Discrete Mathematics Final Project<br>100% offline, no sign-in
+              needed.
+            </p>
+          </div>
+        </div>
+      </aside>
+      <main class="main" id="main" tabindex="-1">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>Learning workspace</span><span class="crumb-divider">/</span
+            ><strong id="currentPage">Overview</strong>
+          </div>
+          <div class="header-status">
+            <span class="status-dot"></span> Offline ready
+            <span class="status-divider"></span> 4 modules
+          </div>
+        </header>
+        <section class="view active" id="home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="hero-kicker">
+                <span class="hero-kicker-dot"></span> Discrete mathematics
+                workspace
+              </div>
+              <h1>Make complex concepts<br><span>click into place.</span></h1>
+              <p>
+                Learn by doing. Enter your own data, run an operation, and
+                understand the mathematics behind every result.
+              </p>
+              <div class="hero-actions">
+                <button class="btn hero-cta" data-go="sets" type="button">
+                  Explore modules
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                  </svg></button
+                ><span class="hero-assurance"
+                  >No account. No downloads. Just learn.</span
+                >
+              </div>
+            </div>
+            <div role="group" aria-label="How DiscreteLab works" class="hero-panel">
+              <div class="panel-top">
+                <span>How it works</span><span>3 steps</span>
+              </div>
+              <div class="panel-step">
+                <b>01</b>
+                <div>
+                  <strong>Enter your values</strong
+                  ><small>Follow the examples in gray fields.</small>
+                </div>
+              </div>
+              <div class="panel-step">
+                <b>02</b>
+                <div>
+                  <strong>Choose an operation</strong
+                  ><small>Run the calculation or simulation.</small>
+                </div>
+              </div>
+              <div class="panel-step">
+                <b>03</b>
+                <div>
+                  <strong>Understand the result</strong
+                  ><small>Review explanations and steps.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="home-heading">
+            <div>
+              <span class="overline">Your curriculum</span>
+              <h2>Explore the modules</h2>
+              <p>
+                Select a topic to begin. Each module has gray input fields
+                showing example formats.
+              </p>
+            </div>
+            <span class="module-count">4 learning areas</span>
+          </div>
+          <div class="grid">
+            <button class="tile" data-go="sets" type="button">
+              <span class="tile-top"
+                ><span class="tile-icon"
+                  ><svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="8" cy="12" r="5.5"></circle>
+                    <circle cx="16" cy="12" r="5.5"></circle></svg></span
+                ><span class="tile-index">Module 1</span></span
+              ><span class="tile-title">Set Operations</span
+              ><span class="tile-desc"
+                >Explore union, intersection, difference, and subsets.</span
+              ><span class="tile-bottom"
+                ><span>5 operations</span
+                ><span class="tile-link"
+                  >Open module
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span
+              ></span></button
+            ><button class="tile" data-go="math" type="button">
+              <span class="tile-top"
+                ><span class="tile-icon"
+                  ><svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M4 7h8m-4-4v8M14 6h7M14 17h7M4 17h8"
+                    ></path></svg></span
+                ><span class="tile-index">Module 2</span></span
+              ><span class="tile-title">Mathematical Algorithms</span
+              ><span class="tile-desc"
+                >Calculate GCD, LCM, factorial, and prime numbers.</span
+              ><span class="tile-bottom"
+                ><span>4 tools</span
+                ><span class="tile-link"
+                  >Open module
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span
+              ></span></button
+            ><button class="tile" data-go="logic" type="button">
+              <span class="tile-top"
+                ><span class="tile-icon"
+                  ><svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="5" cy="6" r="2"></circle>
+                    <circle cx="5" cy="18" r="2"></circle>
+                    <circle cx="19" cy="12" r="2"></circle>
+                    <path
+                      d="M7 6h4c5 0 5 6 6 6M7 18h4c5 0 5-6 6-6"
+                    ></path></svg></span
+                ><span class="tile-index">Module 3</span></span
+              ><span class="tile-title">Logic &amp; Boolean Algebra</span
+              ><span class="tile-desc"
+                >Generate truth tables and check logical equivalence.</span
+              ><span class="tile-bottom"
+                ><span>2 tools</span
+                ><span class="tile-link"
+                  >Open module
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span
+              ></span></button
+            ><button class="tile" data-go="sorting" type="button">
+              <span class="tile-top"
+                ><span class="tile-icon"
+                  ><svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M4 18V9m5 9V5m5 13v-7m5 7V3"></path>
+                    <path d="M2 21h20"></path></svg></span
+                ><span class="tile-index">Module 4</span></span
+              ><span class="tile-title">Sorting &amp; Searching</span
+              ><span class="tile-desc"
+                >Discover how algorithms sort arrays and find values.</span
+              ><span class="tile-bottom"
+                ><span>4 tools</span
+                ><span class="tile-link"
+                  >Open module
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span
+              ></span></button
+            >
+          </div>
+          <div class="tip-banner">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v5M12 8h.01"></path>
+            </svg>
+            <div>
+              <strong>How to use the input guides</strong>
+              <p>
+                Gray text like <code>e.g. 1, 2, 3</code> shows what you can
+                type. It is only a placeholder, not a value that will be
+                calculated.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="sets">
+          <div class="section-title">
+            <div class="section-icon">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="8" cy="12" r="5.5"></circle>
+                <circle cx="16" cy="12" r="5.5"></circle>
+              </svg>
+            </div>
+            <div class="section-heading">
+              <div class="overline">Set theory · Module 1</div>
+              <h1>Set Operations</h1>
+              <p>
+                Explore relationships between collections of unique elements.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Set calculator</h2>
+            <p>
+              Separate elements using commas. Numbers and words are supported.
+            </p>
+            <div class="fields">
+              <div class="field">
+                <label for="setA">Set A</label
+                ><input
+                  autocomplete="off"
+                  id="setA"
+                  placeholder="e.g. 1, 2, 3, 4"
+                  spellcheck="false"
+                  type="text"
+                >
+                <div class="field-hint">
+                  Separate items with commas. Braces { } are optional. Type ∅ for an empty set.
+                </div>
+              </div>
+              <div class="field">
+                <label for="setB">Set B</label
+                ><input
+                  autocomplete="off"
+                  id="setB"
+                  placeholder="e.g. 3, 4, 5, 6"
+                  spellcheck="false"
+                  type="text"
+                >
+                <div class="field-hint">
+                  Numbers or words are supported, like apple, banana.
+                </div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" class="btn primary" data-set="union">
+                A ∪ B</button
+              ><button type="button" class="btn" data-set="intersection">
+                A ∩ B</button
+              ><button type="button" class="btn" data-set="ab">A − B</button
+              ><button type="button" class="btn" data-set="ba">B − A</button
+              ><button type="button" class="btn" data-set="subset">
+                Subset Check</button
+              ><button type="button" class="btn" data-set="power">
+                Power Set of A</button
+              ><button class="btn btn-reset" data-clear="sets" type="button">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path>
+                </svg>
+                Clear
+              </button>
+            </div>
+            <div aria-live="polite" class="result" id="setResult">
+              <div class="empty-result">
+                <div class="empty-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect height="14" rx="2" width="20" x="2" y="5"></rect>
+                    <path
+                      d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Ready when you are</strong>
+                  <p>Choose an operation to see the result.</p>
+                </div>
+              </div>
+            </div>
+            <div class="note">
+              <strong>Principle:</strong> A union contains elements of either
+              set; an intersection contains common elements; a difference
+              contains elements found only in the first set. A subset contains
+              no elements outside another set.
+            </div>
+          </div>
+        </section>
+        <section class="view" id="math">
+          <div class="section-title">
+            <div class="section-icon">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path d="M4 7h8m-4-4v8M14 6h7M14 17h7M4 17h8"></path>
+              </svg>
+            </div>
+            <div class="section-heading">
+              <div class="overline">Number theory · Module 2</div>
+              <h1>Mathematical Algorithms</h1>
+              <p>Calculate results and follow each mathematical step.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Algorithm calculator</h2>
+            <div class="fields">
+              <div class="field">
+                <label for="mathA">First integer (a)</label
+                ><input
+                  autocomplete="off"
+                  id="mathA"
+                  placeholder="e.g. 48"
+                  spellcheck="false"
+                  step="1"
+                  type="number"
+                >
+                <div class="field-hint">Required for all four algorithms.</div>
+              </div>
+              <div class="field">
+                <label for="mathB">Second integer (b) — for GCD and LCM</label
+                ><input
+                  autocomplete="off"
+                  id="mathB"
+                  placeholder="e.g. 18"
+                  spellcheck="false"
+                  step="1"
+                  type="number"
+                >
+                <div class="field-hint">Only needed for GCD or LCM.</div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" class="btn primary" data-math="gcd">
+                GCD (Euclidean)</button
+              ><button type="button" class="btn" data-math="lcm">LCM</button
+              ><button type="button" class="btn" data-math="factorial">
+                Factorial a!</button
+              ><button type="button" class="btn" data-math="prime">
+                Is a Prime?</button
+              ><button class="btn btn-reset" data-clear="math" type="button">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path>
+                </svg>
+                Clear
+              </button>
+            </div>
+            <div aria-live="polite" class="result" id="mathResult">
+              <div class="empty-result">
+                <div class="empty-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect height="14" rx="2" width="20" x="2" y="5"></rect>
+                    <path
+                      d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Ready when you are</strong>
+                  <p>
+                    Choose an algorithm to see the answer and step-by-step
+                    solution.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="note">
+              <strong>Principle:</strong> GCD is the largest number dividing two
+              integers. LCM is the smallest positive multiple of both numbers.
+              Factorial multiplies all positive integers up to n. Prime numbers
+              have exactly two positive divisors: 1 and themselves.
+            </div>
+          </div>
+        </section>
+        <section class="view" id="logic">
+          <div class="section-title">
+            <div class="section-icon">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="5" cy="6" r="2"></circle>
+                <circle cx="5" cy="18" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+                <path d="M7 6h4c5 0 5 6 6 6M7 18h4c5 0 5-6 6-6"></path>
+              </svg>
+            </div>
+            <div class="section-heading">
+              <div class="overline">Propositional logic · Module 3</div>
+              <h1>Logic &amp; Boolean Algebra</h1>
+              <p>
+                Understand propositions, truth tables and equivalent
+                expressions.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Truth table and equivalence checker</h2>
+            <p>
+              Use variables A–Z and operators
+              <span class="math">NOT, AND, OR, -&gt;, &lt;-&gt;</span>.
+              Parentheses are supported. Up to five distinct variables.
+            </p>
+            <div class="fields">
+              <div class="field">
+                <label for="logicA">Expression 1</label
+                ><input
+                  autocomplete="off"
+                  id="logicA"
+                  placeholder="e.g. P AND Q"
+                  spellcheck="false"
+                  type="text"
+                >
+                <div class="field-hint">
+                  Try variables P, Q, and operators AND, OR, NOT.
+                </div>
+              </div>
+              <div class="field">
+                <label for="logicB">Expression 2 (for equivalence)</label
+                ><input
+                  autocomplete="off"
+                  id="logicB"
+                  placeholder="e.g. NOT (NOT P OR NOT Q)"
+                  spellcheck="false"
+                  type="text"
+                >
+                <div class="field-hint">
+                  Only needed when checking equivalence.
+                </div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" class="btn primary" id="truthBtn">
+                Generate Truth Table</button
+              ><button type="button" class="btn" id="equivBtn">
+                Check Equivalence</button
+              ><button class="btn btn-reset" data-clear="logic" type="button">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path>
+                </svg>
+                Clear
+              </button>
+            </div>
+            <div aria-live="polite" class="result" id="logicResult">
+              <div class="empty-result">
+                <div class="empty-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect height="14" rx="2" width="20" x="2" y="5"></rect>
+                    <path
+                      d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Ready when you are</strong>
+                  <p>
+                    Generate a truth table or compare two logical expressions.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="note">
+              <strong>Principle:</strong> AND is true only when both inputs are
+              true; OR is true when at least one is true; NOT reverses a truth
+              value. Two expressions are logically equivalent when their truth
+              values match for every assignment.
+            </div>
+          </div>
+        </section>
+        <section class="view" id="sorting">
+          <div class="section-title">
+            <div class="section-icon">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path d="M4 18V9m5 9V5m5 13v-7m5 7V3"></path>
+                <path d="M2 21h20"></path>
+              </svg>
+            </div>
+            <div class="section-heading">
+              <div class="overline">Algorithms · Module 4</div>
+              <h1>Sorting &amp; Searching</h1>
+              <p>See how algorithms organize and locate numbers.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Array visualizer</h2>
+            <div class="fields">
+              <div class="field">
+                <label for="sortNumbers">Numbers (comma-separated)</label
+                ><input
+                  autocomplete="off"
+                  id="sortNumbers"
+                  placeholder="e.g. 8, 3, 5, 1, 9, 2"
+                  spellcheck="false"
+                  type="text"
+                >
+                <div class="field-hint">
+                  Enter up to 20 values, separated by commas.
+                </div>
+              </div>
+              <div class="field">
+                <label for="searchTarget">Target number (for searching)</label
+                ><input
+                  autocomplete="off"
+                  id="searchTarget"
+                  placeholder="e.g. 5"
+                  spellcheck="false"
+                  type="number"
+                >
+                <div class="field-hint">
+                  Only needed for linear or binary search.
+                </div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" class="btn primary" data-sort="bubble">
+                Bubble Sort</button
+              ><button type="button" class="btn" data-sort="selection">
+                Selection Sort</button
+              ><button type="button" class="btn" data-sort="linear">
+                Linear Search</button
+              ><button type="button" class="btn" data-sort="binary">
+                Binary Search</button
+              ><button class="btn btn-reset" data-clear="sorting" type="button">
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path>
+                </svg>
+                Clear
+              </button>
+            </div>
+            <div
+              role="group"
+              aria-label="Array bar visualization"
+              class="bars"
+              id="sortBars"
+            ></div>
+            <div aria-live="polite" class="result" id="sortResult">
+              <div class="empty-result">
+                <div class="empty-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect height="14" rx="2" width="20" x="2" y="5"></rect>
+                    <path
+                      d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Ready when you are</strong>
+                  <p>
+                    Choose an operation to see the result and step-by-step
+                    explanation.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="note">
+              <strong>Principle:</strong> Bubble sort swaps adjacent elements,
+              while selection sort selects the smallest remaining element.
+              Linear search checks entries one by one. Binary search repeatedly
+              halves a <strong>sorted</strong> list; this app sorts a copy
+              before binary searching and tells you when it does so.
+            </div>
+          </div>
+        </section>
+        
+        
+        <section class="view" id="guide">
+          <div class="section-title">
+            <div class="section-icon">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                <path d="M14 3v6h5M9 13h6M9 17h6"></path>
+              </svg>
+            </div>
+            <div class="section-heading">
+              <div class="overline">Project resources</div>
+              <h1>Project Documentation Guide</h1>
+              <p>
+                Use these sections when preparing your written final project
+                report.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="doc-sect">
+              <h3>Project Title</h3>
+              <p>
+                Discrete Mathematics Interactive Learning Application
+                (DiscreteLab)
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Introduction</h3>
+              <p>
+                DiscreteLab is a browser-based educational application that
+                helps students understand Discrete Mathematics through
+                interactive calculations, set operations, truth tables, and sorting and searching demonstrations.
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Objectives</h3>
+              <p>
+                To demonstrate important Discrete Mathematics concepts, accept
+                user-defined inputs, show correct outputs, provide step-by-step
+                explanations, and support interactive learning using a simple
+                interface.
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Description of Features</h3>
+              <p>
+                <strong>Set Operations:</strong> union, intersection,
+                difference, subsets, power set.
+              </p>
+              <p>
+                <strong>Mathematical Algorithms:</strong> GCD, LCM, factorial,
+                prime checking.
+              </p>
+              <p>
+                <strong>Logic:</strong> AND, OR, NOT, implication, truth tables,
+                equivalence.
+              </p>
+              <p>
+                <strong>Sorting and Searching:</strong> bubble sort, selection
+                sort, linear search, binary search.
+              </p>
+              </div>
+            <div class="doc-sect">
+              <h3>Mathematical Concepts Applied</h3>
+              <p>
+                The application implements fundamental set theory, number
+                theory, propositional logic, and algorithmic analysis. Each module includes
+                a short explanation of its mathematical rules.
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Screenshots</h3>
+              <p>
+                Run the application and capture the Overview page, at least one
+                result from each module, the GCD step-by-step calculation, and a
+                sorting or searching walkthrough. Insert your real screenshots
+                into the report.
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Conclusion</h3>
+              <p>
+                DiscreteLab shows how Discrete Mathematics can be applied
+                through a practical interactive application. By observing
+                results and step-by-step procedures, students can better
+                understand mathematical ideas and their use in computing.
+              </p>
+            </div>
+            <div class="doc-sect">
+              <h3>Suggested demonstration flow</h3>
+              <p>
+                Show an intersection of two sets → perform GCD with steps →
+                generate an AND truth table and test equivalence → run bubble
+                sort → compare linear and binary search. Explain the mathematical rule behind
+                each result.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div class="footer">
+          DiscreteLab • Discrete Mathematics Interactive Learning Application •
+          Runs completely offline
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
